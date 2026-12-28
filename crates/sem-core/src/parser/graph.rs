@@ -1471,6 +1471,8 @@ fn resolve_references_with_file_indexes<'a>(
             .unwrap_or("");
         if crate::parser::plugins::code::languages::get_language_config(ext).is_none()
             || calls::language_for(&entity.file_path).is_some()
+            // Its commands have dashes and spaces, so matching words links the wrong things.
+            || ext == ".nu"
         {
             continue;
         }

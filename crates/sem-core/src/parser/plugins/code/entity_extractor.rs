@@ -1799,6 +1799,11 @@ fn fold_declaration_keyword_into_kappa(declaration_node: Node, kappa: String) ->
 fn find_name_byte_range(node: Node, _source: &[u8]) -> Option<(usize, usize)> {
     let node_type = node.kind();
 
+    #[cfg(feature = "lang-nu")]
+    if let Some(name) = super::nu::name_node(node) {
+        return Some((name.start_byte(), name.end_byte()));
+    }
+
     if node_type == "operator_declaration" {
         let mut cursor = node.walk();
         for child in node.named_children(&mut cursor) {
@@ -2058,6 +2063,11 @@ fn find_declarator_name_range(mut node: Node) -> Option<(usize, usize)> {
 
 fn extract_name(node: Node, source: &[u8]) -> Option<String> {
     let node_type = node.kind();
+
+    #[cfg(feature = "lang-nu")]
+    if let Some(name) = super::nu::name(node, source) {
+        return Some(name);
+    }
 
     // C#: `operator +` and `explicit operator decimal` have no name field;
     // name them by the operator or target type, as C# tooling does.
@@ -2805,6 +2815,10 @@ fn extract_swift_property_bindings(node: Node, source: &[u8]) -> Vec<SwiftProper
 }
 
 fn map_node_type(tree_sitter_type: &str) -> &str {
+    #[cfg(feature = "lang-nu")]
+    if let Some(entity_type) = super::nu::entity_type(tree_sitter_type) {
+        return entity_type;
+    }
     match tree_sitter_type {
         "function_declaration"
         | "generator_function_declaration"

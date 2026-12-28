@@ -59,6 +59,7 @@ grammar-all = [
     "lang-sql",
     "lang-lua",
     "lang-fish",
+    "lang-nu",
     "lang-bsl",
 ]
 
@@ -97,6 +98,7 @@ lang-d = ["dep:tree-sitter-d"]
 lang-sql = ["dep:tree-sitter-sequel"]
 lang-lua = ["dep:tree-sitter-lua"]
 lang-fish = ["dep:tree-sitter-fish"]
+lang-nu = ["dep:tree-sitter-nu"]
 lang-bsl = ["dep:tree-sitter-bsl"]
 # Opt-in only: tree-sitter-jq is GPL-3.0-or-later, unlike every other grammar
 # here, so it stays out of grammar-all (and the default build) pending
@@ -150,6 +152,7 @@ tree-sitter-clojure-orchard = { version = "0.2.5", optional = true }
 tree-sitter-d = { version = "0.8.2", optional = true }
 tree-sitter-lua = { version = "0.5.0", optional = true }
 tree-sitter-fish = { version = "3.6", optional = true }
+tree-sitter-nu = { git = "https://github.com/nushell/tree-sitter-nu", rev = "99817023fe9be1c56d1723112b757a9aa6217f3c", optional = true }
 tree-sitter-bsl = { version = "0.1.7", optional = true }
 tree-sitter-jq = { version = "1.0", optional = true }
 rustc-hash = "2"

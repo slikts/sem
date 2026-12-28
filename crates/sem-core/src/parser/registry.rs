@@ -635,6 +635,9 @@ fn get_extensions(file_path: &str) -> Vec<String> {
 }
 
 const LANG_MAPPING: &[(&str, &str)] = &[
+    // First, because `--stdin` has a "d" in it.
+    (" nu", ".nu"),
+    ("/nu", ".nu"),
     ("perl", ".pl"),
     ("python", ".py"),
     ("ruby", ".rb"),

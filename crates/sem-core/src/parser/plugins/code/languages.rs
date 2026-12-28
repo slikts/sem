@@ -2443,6 +2443,8 @@ macro_rules! all_configs {
             &LUA_CONFIG,
             #[cfg(feature = "lang-fish")]
             &FISH_CONFIG,
+            #[cfg(feature = "lang-nu")]
+            &super::nu::CONFIG,
             #[cfg(feature = "lang-jq")]
             &JQ_CONFIG,
             #[cfg(feature = "lang-bsl")]

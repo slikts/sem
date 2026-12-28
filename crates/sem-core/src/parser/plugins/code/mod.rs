@@ -1,5 +1,7 @@
 mod entity_extractor;
 pub mod languages;
+#[cfg(feature = "lang-nu")]
+mod nu;
 #[cfg(feature = "oxc-fastpath")]
 pub mod oxc_extractor;
 
