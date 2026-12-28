@@ -1,0 +1,11 @@
+[tasks.build]
+description = "The `sem` command, where Cargo installs commands"
+dir = "crates"
+run = "cargo install --locked --path sem-cli"
+
+# Upstream has checked its own release, so this runs its quick tests and those of our changes.
+[tasks.check]
+description = "The parsers of every language, and what `sem` makes of Nushell"
+dir = "crates"
+sources = ["crates/**", "!crates/target/**"]
+run = "cargo test --locked --package sem-core --lib --test nu"

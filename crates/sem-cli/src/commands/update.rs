@@ -31,9 +31,9 @@ struct UpdateCheckState {
     last_notified: u64,
 }
 
+/// Always, because an update would replace this fork with upstream's release.
 fn check_disabled() -> bool {
-    let set = |var: &str| std::env::var(var).is_ok_and(|v| !v.is_empty() && v != "0");
-    set("SEM_NO_UPDATE_CHECK") || set("DO_NOT_TRACK")
+    true
 }
 
 fn check_state_path() -> Option<PathBuf> {
